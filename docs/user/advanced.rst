@@ -1055,6 +1055,24 @@ backoff, within a Requests :class:`Session <requests.Session>` using the
 
 .. _blocking-or-nonblocking:
 
+Example: Hedged Requests
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+A few responses are usually much slower than all others, because of a busy
+server or a lost packet. :class:`HedgedAdapter <requests.hedging.HedgedAdapter>`
+sends a second copy of a request that takes unusually long, and returns
+whichever response arrives first::
+
+    >>> from requests.hedging import HedgedAdapter
+    >>> s = requests.Session()
+    >>> s.mount('https://api.example.com/', HedgedAdapter())
+
+By default, the second copy is sent once a request has taken longer than 95%
+of the recent ones, so only about 5% of the requests are sent twice. Pass
+``delay`` for a fixed number of seconds instead. Only requests with an
+idempotent method, such as ``GET``, are hedged, since the server may handle
+both copies. Use ``methods`` to change this.
+
 Blocking Or Non-Blocking?
 -------------------------
 

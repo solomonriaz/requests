@@ -5,6 +5,8 @@ dev
 ---
 
 - \[Short description of non-trivial change.\]
+- Added `requests.hedging.HedgedAdapter`, which sends a second copy of a slow
+  idempotent request and returns the first response to arrive.
 
 
 2.34.2 (2026-05-14)
